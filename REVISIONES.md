@@ -184,3 +184,9 @@ Medios: TRUSTED_PROXY_HOPS=0 mantiene defensa frente a cabeceras manipuladas, pe
 README y plan actualizados; GitHub queda privado. Aprobada la habilitación del sitio Netlify para evaluación, con datos ficticios. Pendiente verificación incógnito sin sesión de Netlify: ping público, 401 de datos sin sesión, acceso y comprobación de los tres roles. Titular habilita acceso público; no se considera entrega cerrada hasta verificarlo.
 
 **Cierre definitivo T9 (27/12/2026):** titular habilitó acceso público en Netlify y confirmó desde incógnito pantalla de login, ping, rechazo de consulta sin autenticación y acceso normal. Render MCP confirmó GET /api/pacientes 401 sin sesión, POST /api/auth/login 200 y GET /api/pacientes autenticado 200. Auditoría final y documentación registradas en commit 64ae3c7. No se hizo público el código fuente. Proyecto completo T0–T9 para evaluación académica con datos ficticios; conservar las observaciones y no emplear para datos clínicos reales.
+
+## Post-T9 - Marca GOTURN! (27/12/2026)
+
+Se actualizó el nombre visible en login, recuperación, menú, título, onboarding, privacidad, reportes de impresión y XLSX, nombre del archivo XLSX, documentación y configuración inicial de nuevas bases demo. Se conservan los identificadores internos, permisos, rutas y claves de configuración. La pantalla Configuración consulta el endpoint que devuelve el nombre como dato. El nombre persistido de una instalación existente se actualiza manualmente desde Configuración con rol admin; no se modifican pacientes ni turnos.
+
+Titular confirmó 19 pruebas, incluyendo marca en navegador, XLSX y semilla. Revisor independiente revisor_marca: APROBADO; cero Críticos, Altos y Medios. Sintaxis JS y diff limpios. Pendiente despliegue, comprobación del nombre persistido y actualización de la copia pública auditada sin importar historial privado.

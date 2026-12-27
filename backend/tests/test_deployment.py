@@ -45,6 +45,7 @@ def test_demo_seed_is_explicit_and_idempotent(db_app, monkeypatch):
     monkeypatch.setenv("DEMO_PASSWORD", demo_password)
     app.init_db()
     assert app.onboarding_completado()
+    assert app.config_get('nombre_consultorio') == 'GOTURN!'
     expected = {"admin": "admin", "recepcion": "recepcionista", "medico1": "medico"}
     for name, role in expected.items():
         assert app.AgenteAuth().login(name, demo_password)["rol"] == role

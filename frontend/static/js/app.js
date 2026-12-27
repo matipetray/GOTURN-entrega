@@ -1,4 +1,4 @@
-/* MediTurno — Frontend App */
+/* GOTURN! — Frontend App */
 'use strict';
 
 // ── Configuración de URL base del API ────────────────────
@@ -3275,7 +3275,7 @@ async function pageConfiguracion() {
   // Cargar config actual
   let nombreActual = '';
   try {
-    const h = await API.get('/health');
+    const h = await API.get('/onboarding/estado');
     nombreActual = h.nombre_consultorio || '';
   } catch(_) {}
 
@@ -3376,7 +3376,7 @@ window.mostrarPrivacidad = () => {
       </p>
 
       <p style="margin-bottom:14px">
-        Este sistema de gestión de turnos médicos (<strong>MediTurno</strong>) es operado por el
+        Este sistema de gestión de turnos médicos (<strong>GOTURN!</strong>) es operado por el
         centro médico titular de esta instalación. Al utilizar el sistema, aceptás las condiciones
         descritas a continuación.
       </p>
@@ -3435,7 +3435,7 @@ window.mostrarPrivacidad = () => {
 function _printArea() { return document.getElementById('print-area'); }
 
 function _nombreConsultorio() {
-  return document.getElementById('sidebar-brand-name')?.textContent || 'MediTurno';
+  return document.getElementById('sidebar-brand-name')?.textContent || 'GOTURN!';
 }
 
 function _nowStr() {
@@ -3454,7 +3454,7 @@ function _printHeader(titulo, subtitulo = '') {
         ${subtitulo ? `<p>${escHtml(subtitulo)}</p>` : ''}
       </div>
       <div class="print-header-right">
-        <div style="font-weight:600;font-size:13px">MediTurno</div>
+        <div style="font-weight:600;font-size:13px">GOTURN!</div>
         <div>Generado el ${_nowStr()}</div>
       </div>
     </div>`;
@@ -3462,7 +3462,7 @@ function _printHeader(titulo, subtitulo = '') {
 
 function _printFooter() {
   return `<div class="print-footer">
-    <span>${escHtml(_nombreConsultorio())} · Sistema MediTurno</span>
+    <span>${escHtml(_nombreConsultorio())} · Sistema GOTURN!</span>
     <span>Generado el ${_nowStr()}</span>
   </div>`;
 }
@@ -3675,7 +3675,7 @@ function aplicarNombreConsultorio(nombre) {
   const sidebarName = document.getElementById('sidebar-brand-name');
   if (loginName)   loginName.textContent   = nombre;
   if (sidebarName) sidebarName.textContent = nombre;
-  document.title = nombre + ' — MediTurno';
+  document.title = nombre === 'GOTURN!' ? 'GOTURN! — Sistema de Gestión Médica' : nombre + ' — GOTURN!';
 }
 
 // ── Init ──────────────────────────────────────────────────
@@ -3733,7 +3733,7 @@ async function iniciarAplicacion() {
       if (sLink)  sLink.href = w.startsWith('http') ? w : `mailto:${s}`;
       if (vSide)  vSide.textContent = v;
       const nombre = hJson.nombre_consultorio;
-      if (nombre && nombre !== 'MediTurno') aplicarNombreConsultorio(nombre);
+      if (nombre && nombre !== 'GOTURN!') aplicarNombreConsultorio(nombre);
     }
   } catch(_) {}
 

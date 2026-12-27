@@ -64,6 +64,8 @@ def test_literal_names_and_excel_text(client):
     assert response.status_code == 200
     wb = openpyxl.load_workbook(BytesIO(response.data), data_only=False)
     sheet = wb.active
+    assert sheet['A1'].value.startswith('GOTURN!')
+    assert 'goturn_turnos_' in response.headers['Content-Disposition']
     for col, expected in (("G", "+2+2"), ("H", "-2+2"), ("I", "=1+1"), ("J", "@SUM(1,2)")):
         cell = sheet[f"{col}4"]
         assert cell.value == expected and cell.data_type == "s"

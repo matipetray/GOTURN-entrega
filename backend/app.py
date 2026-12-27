@@ -1,5 +1,5 @@
 """
-MediTurno — Sistema de Gestión de Turnos Médicos
+GOTURN! — Sistema de Gestión de Turnos Médicos
 Arquitectura Multiagente con Python Flask + PostgreSQL
 
 Paso 1 Capacitor: backend preparado para producción y apps móviles.
@@ -474,7 +474,7 @@ def _seed():
                 (username, _hash_password(password), rol, nombre, mid)
             )
         conn.execute("INSERT INTO configuracion (clave, valor) VALUES (%s,%s),(%s,%s)",
-                     ("nombre_consultorio", "MediTurno Demo", "onboarding_completado", "1"))
+                     ("nombre_consultorio", "GOTURN!", "onboarding_completado", "1"))
 
 
 def _crear_admin_inicial():
@@ -1950,7 +1950,7 @@ def api_health():
         "soporte": SOPORTE_EMAIL,
         "web":     SOPORTE_WEB,
         "env":     FLASK_ENV,
-        "nombre_consultorio": config_get("nombre_consultorio", "MediTurno"),
+        "nombre_consultorio": config_get("nombre_consultorio", "GOTURN!"),
         "onboarding_completado": onboarding_completado(),
     })
 
@@ -2421,7 +2421,7 @@ def api_turnos_exportar():
     # ── Título del reporte ───────────────────────────────────────────────
     ws.merge_cells("A1:K1")
     titulo = ws["A1"]
-    titulo.value         = "MediTurno — Reporte de Turnos"
+    titulo.value         = "GOTURN! — Reporte de Turnos"
     titulo.font          = Font(name="Calibri", size=14, bold=True, color="FFFFFF")
     titulo.fill          = PatternFill("solid", fgColor=AZUL_HEADER)
     titulo.alignment     = Alignment(horizontal="center", vertical="center")
@@ -2543,7 +2543,7 @@ def api_turnos_exportar():
     wb.save(buffer)
     buffer.seek(0)
 
-    nombre_archivo = f"mediturno_turnos_{_ahora().strftime('%Y%m%d_%H%M')}.xlsx"
+    nombre_archivo = f"goturn_turnos_{_ahora().strftime('%Y%m%d_%H%M')}.xlsx"
     return send_file(
         buffer,
         mimetype    = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -2838,7 +2838,7 @@ if __name__ == "__main__":
     port  = int(os.environ.get("PORT", 5000))
     debug = not IS_PROD
     print(f"\n{'='*45}")
-    print(f"  MediTurno corriendo en http://localhost:{port}")
+    print(f"  GOTURN! corriendo en http://localhost:{port}")
     print(f"  Entorno: {FLASK_ENV}")
     if not IS_PROD:
         print(f"\n  Para acceso externo con ngrok:")

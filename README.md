@@ -1,4 +1,4 @@
-# GOTURN! — MediTurno
+# GOTURN! — Sistema de gestión médica
 
 Agenda médica académica para gestionar turnos, profesionales, pacientes y adjuntos ficticios. Exclusivamente demostración académica: no apta para datos reales ni uso clínico.
 

@@ -1,4 +1,4 @@
-# MediTurno — Capacitor Mobile · Paso 1: Backend para producción
+# GOTURN! — Capacitor Mobile · Paso 1: Backend para producción
 
 > Nota T1: PostgreSQL reemplaza SQLite. Consultar el README de la raíz para el arranque y las pruebas vigentes; esta sección describe el diseño previo de Capacitor.
 ## Qué se hizo en este paso

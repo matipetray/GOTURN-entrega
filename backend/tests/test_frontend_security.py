@@ -85,6 +85,10 @@ window.fetch = async url => url.endsWith('/api/ping')
     assert(!form.querySelector('img') && !form.querySelector('[onfocus="alert(1)"]'), 'safe history');
     await new Promise(resolve => setTimeout(resolve, 100));
     assert(!window.__xss, 'no script executed');
+    aplicarNombreConsultorio('GOTURN!');
+    assert(document.getElementById('login-brand-name').textContent === 'GOTURN!', 'login brand');
+    assert(document.getElementById('sidebar-brand-name').textContent === 'GOTURN!', 'sidebar brand');
+    assert(document.title.startsWith('GOTURN!') && !document.title.includes('MediTurno'), 'page title');
     // Production logs are kept in Render, not in a local file.
     _logsEnConsola = true;
     window._session = {rol:'admin'};
