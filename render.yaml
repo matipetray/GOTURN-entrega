@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: goturn-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 2 --preload --timeout 60 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/ping
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: TZ
+        value: America/Argentina/Buenos_Aires
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: SEED_DEMO
+        value: "true"
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: TRUSTED_PROXY_HOPS
+        value: "0"

@@ -1,0 +1,48 @@
+# Base de datos — nunca distribuir
+*.db
+*.db-shm
+*.db-wal
+
+# Logs — nunca distribuir
+logs/
+*.log
+
+# Backups — nunca distribuir
+backups/
+
+# Variables de entorno — nunca distribuir
+.env
+
+# Archivos subidos por usuarios (historial clínico)
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+env/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+/mediturno_capacitor/
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-journal
+*.sqlite-journal
+*.sqlite3-journal
+*.pem
+*.key
+/mediturno_comercial_v3.zip
+.pytest_cache/
